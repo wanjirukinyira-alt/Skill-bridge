@@ -2,6 +2,7 @@
 import axios from "axios";
 import { useState } from "react";
 import toast from "react-hot-toast";
+import { useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 
 const JobSeeker = () => {
@@ -11,13 +12,14 @@ const JobSeeker = () => {
     const [phone, setPhone] = useState("");
     const [password, setPassword] = useState("");
     const redirect = useNavigate();
+    const backendLink = useSelector((state) => state.prod.link);
 
     const registerJobSeeker = async(e)=>{
         e.preventDefault();
         try
         {
             const userData = { fullname, email, phone, password };
-            const response = await axios.post("http://localhost:4002/api/v1/jobseeker/register", userData, {
+            const response = await axios.post(`${backendLink}/api/v1/jobseeker/register`, userData, {
                 withCredentials: true
             });
 
